@@ -23,6 +23,11 @@ class PlayerClub(TransfermarktBaseModel):
     joined: Optional[date]
     contract_expires: Optional[date]
     contract_option: Optional[str]
+    # Préstamo (agregado 2026-11-27): con is_on_loan, contract_expires es el fin del préstamo
+    is_on_loan: bool = False
+    loaned_from_id: Optional[str] = None
+    loaned_from_name: Optional[str] = None
+    contract_there_expires: Optional[date] = None
     # Retired player
     last_club_id: Optional[str]
     last_club_name: Optional[str]

@@ -31,6 +31,11 @@ class Players:
         RETIRED_SINCE_DATE = "//span[contains(text(),'Retired since:')]//span//text()"
         CURRENT_CLUB_CONTRACT_EXPIRES = "//span[contains(text(),'Contract expires')]//following::span[1]//text()"
         CURRENT_CLUB_CONTRACT_OPTION = "//span[contains(text(),'Contract option:')]//following::span[1]//text()"
+        # Jugador a préstamo: "On loan from:" (club dueño del pase) y "Contract there expires:" (su contrato con ese club;
+        # puede ser "-"). Ojo: "Contract expires" es el fin del PRÉSTAMO en el club actual, no el contrato real.
+        CURRENT_CLUB_LOAN_FROM_NAME = "//span[contains(text(),'On loan from')]//following::span[1]//a//@title"
+        CURRENT_CLUB_LOAN_FROM_URL = "//span[contains(text(),'On loan from')]//following::span[1]//a//@href"
+        CURRENT_CLUB_CONTRACT_THERE_EXPIRES = "//span[contains(text(),'Contract there expires')]//following::span[1]//text()"
         NAME_IN_HOME_COUNTRY = "//span[text()='Name in home country:']//following::span[1]//text()"
         FULL_NAME = "//span[text()='Full name:']//following::span[1]//text()"
         DATE_OF_BIRTH_AGE = "//span[@itemprop='birthDate']//text()"

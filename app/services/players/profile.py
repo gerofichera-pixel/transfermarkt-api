@@ -90,12 +90,18 @@ class TransfermarktPlayerProfile(TransfermarktBase):
         }
         self.response["foot"] = self.get_text_by_xpath(Players.Profile.FOOT)
         self.response["shirtNumber"] = self.get_text_by_xpath(Players.Profile.SHIRT_NUMBER)
+        loan_from_name = self.get_text_by_xpath(Players.Profile.CURRENT_CLUB_LOAN_FROM_NAME)
         self.response["club"] = {
             "id": extract_from_url(self.get_text_by_xpath(Players.Profile.CURRENT_CLUB_URL)),
             "name": self.get_text_by_xpath(Players.Profile.CURRENT_CLUB_NAME),
             "joined": self.get_text_by_xpath(Players.Profile.CURRENT_CLUB_JOINED),
             "contractExpires": self.get_text_by_xpath(Players.Profile.CURRENT_CLUB_CONTRACT_EXPIRES),
             "contractOption": self.get_text_by_xpath(Players.Profile.CURRENT_CLUB_CONTRACT_OPTION),
+            # Préstamo: con isOnLoan, contractExpires es el fin del préstamo y contractThereExpires el contrato con el club dueño
+            "isOnLoan": loan_from_name is not None,
+            "loanedFromId": extract_from_url(self.get_text_by_xpath(Players.Profile.CURRENT_CLUB_LOAN_FROM_URL)),
+            "loanedFromName": loan_from_name,
+            "contractThereExpires": self.get_text_by_xpath(Players.Profile.CURRENT_CLUB_CONTRACT_THERE_EXPIRES),
             "lastClubId": extract_from_url(self.get_text_by_xpath(Players.Profile.LAST_CLUB_URL)),
             "lastClubName": self.get_text_by_xpath(Players.Profile.LAST_CLUB_NAME),
             "mostGamesFor": self.get_text_by_xpath(Players.Profile.MOST_GAMES_FOR_CLUB_NAME),
